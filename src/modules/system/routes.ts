@@ -1,6 +1,7 @@
 // SYSTEM — routes that are not part of the business API: status, metrics,
 // the API tester page, the quiz, and the Redis queue demo.
 
+import { redis } from "../../database/redis";
 import type { Router } from "../../http/router";
 import { HttpError, json, readBody, text } from "../../http/responses";
 import { enqueue, queueStatus } from "../../services";
@@ -19,9 +20,20 @@ export function registerSystemRoutes(router: Router, metrics: () => ServerMetric
 
   router.get(
     "/metrics",
-    () => {
+    async () => {
       const server = metrics();
+
+      // PING is the Redis command that only answers "PONG": if it answers,
+      // the connection works. We also measure how long the answer takes.
+      const started = performance.now();
+      const redisUp = await redis
+        .send("PING", [])
+        .then(() => true)
+        .catch(() => false);
+
       return json({
+        redis: redisUp ? "connected" : "unreachable",
+        redisPingMs: redisUp ? Math.round((performance.now() - started) * 10) / 10 : null,
         pendingRequests: server?.pendingRequests ?? 0,
         pendingWebSockets: server?.pendingWebSockets ?? 0,
         uptimeSeconds: Math.round(process.uptime()),

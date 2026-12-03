@@ -19,7 +19,7 @@
 // ============================================================================
 const ROUTES = [
   { method: "GET",  path: "/",             description: "État de l'API" },
-  { method: "GET",  path: "/metrics",      description: "Compteurs du serveur : requêtes et WebSockets en cours" },
+  { method: "GET",  path: "/metrics",      description: "Compteurs du serveur, et état de Redis (redis: connected)" },
 
   // --- Connexion (à faire en premier : les routes /api demandent une session)
   { method: "POST", path: "/api/auth/login",  description: "Se connecter (pose le cookie session_id)",

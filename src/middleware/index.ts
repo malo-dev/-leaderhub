@@ -1,4 +1,4 @@
-﻿import { config } from "../config";
+import { config } from "../config";
 import { redis } from "../database/redis";
 
 // ---------------------------------------------------------------------------
@@ -56,5 +56,14 @@ export function isForbiddenOrigin(req: Request, url: URL) {
   if (req.method === "GET" || req.method === "HEAD" || req.method === "OPTIONS") return false;
 
   const origin = req.headers.get("Origin");
-  return origin !== null && origin !== config.webOrigin && origin !== url.origin;
+  if (origin === null || origin === config.webOrigin) return false;
+
+  // The API's own pages (the tester at /dashboard) are allowed too. Online the
+  // host's proxy receives HTTPS and passes HTTP to us, so `url` says "http":
+  // we compare the host names only, plus the name the proxy says it received.
+  const ownHosts = [url.host];
+  const forwardedHost = config.trustProxy ? req.headers.get("X-Forwarded-Host") : null;
+  if (forwardedHost) ownHosts.push(forwardedHost);
+
+  return !ownHosts.includes(URL.parse(origin)?.host ?? "");
 }
