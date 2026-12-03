@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+
+certs/*.pem
+certs/*.key
+
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+coverage/
+.DS_Store
+
+# Next.js web app
+web/.next/
+web/node_modules/
+web/next-env.d.ts
+scripts/dashboard.png

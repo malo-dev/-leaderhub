@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membres &amp; Rôles — Cadence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mesh-blue': '#DBEAFE',
+        'mesh-lavender': '#EDE9FE',
+        'mesh-peach': '#FFEDD5',
+        'mesh-teal': '#CCFBF1',
+        'mesh-rose': '#FCE7F3',
+        'accent-indigo': '#4338CA',
+        'accent-teal': '#0F766E',
+        'accent-coral': '#C2410C',
+        'accent-plum': '#7E22CE',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#A8B8FF',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#5BB8FE',
+        'light-on-secondary-container': '#00476E',
+        'light-tertiary': '#611E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#872D00',
+        'light-on-tertiary-container': '#FFA583',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1A1B22',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DAD9E3',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2FC',
+        'light-surface-container': '#EEEDF7',
+        'light-surface-container-high': '#E8E7F1',
+        'light-surface-container-highest': '#E3E1EB',
+        'light-on-surface': '#1A1B22',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#2F3037',
+        'light-inverse-on-surface': '#F1F0FA',
+        'light-inverse-primary': '#B8C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#A8B8FF',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#3198DC',
+        'dark-on-secondary-container': '#001221',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5A1B00',
+        'dark-tertiary-container': '#872D00',
+        'dark-on-tertiary-container': '#FFA583',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12131A',
+        'dark-on-background': '#E3E1EB',
+        'dark-surface': '#12131A',
+        'dark-surface-dim': '#12131A',
+        'dark-surface-bright': '#383940',
+        'dark-surface-container-lowest': '#0D0E14',
+        'dark-surface-container-low': '#1A1B22',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#33343C',
+        'dark-on-surface': '#E3E1EB',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E3E1EB',
+        'dark-inverse-on-surface': '#2F3037',
+        'dark-inverse-primary': '#3755C3',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-gradient-to-br from-mesh-blue via-mesh-lavender to-mesh-peach text-light-on-surface font-body antialiased relative overflow-x-hidden">
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-24 left-1/3 w-96 h-96 rounded-full bg-mesh-teal/75 blur-3xl"></div>
+    <div class="absolute bottom-0 right-1/4 w-[28rem] h-[28rem] rounded-full bg-mesh-rose/70 blur-3xl"></div>
+  </div>
+  <div class="relative z-10 min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barre latérale persistante -->
+    <aside class="w-full lg:w-64 lg:min-h-[1024px] bg-light-surface-container-lowest/65 backdrop-blur-xl border-b lg:border-b-0 lg:border-r border-light-surface-container-lowest/80 flex flex-col justify-between px-gutter-md py-gutter-lg shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-sm">
+          <a href="#" class="inline-flex items-center gap-gutter-sm rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="5" height="12" rx="1.5" fill="currentColor"></rect>
+                <rect x="9" y="2" width="5" height="7" rx="1.5" fill="currentColor" opacity="0.65"></rect>
+              </svg>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tracking-tight">Cadence</span>
+          </a>
+        </div>
+
+        <nav aria-label="Navigation principale" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="#" class="inline-flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container hover:text-light-on-surface whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">Projets</span>
+          </a>
+          <a href="#" class="inline-flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container hover:text-light-on-surface whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-lg">Tableau Kanban</span>
+          </a>
+          <a href="#" aria-current="page" class="inline-flex items-center gap-gutter-sm px-3 py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/60 font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Membres</span>
+          </a>
+          <a href="#" class="inline-flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container hover:text-light-on-surface whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Paramètres</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant/40">
+        <div class="flex items-center gap-gutter-sm px-2">
+          <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center justify-center shrink-0">CL</span>
+          <div class="min-w-0 flex flex-col">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Camille Laurent</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">camille@atelier-nord.fr</span>
+          </div>
+        </div>
+        <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="w-full inline-flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-error-container hover:text-light-on-error-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Se déconnecter</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Contenu principal -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="px-gutter-lg lg:px-section py-gutter-lg border-b border-light-surface-container-lowest/80 bg-light-surface-container-lowest/65 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Membres &amp; Rôles</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Gérez les collaborateurs, les accès clients et les permissions de l&#39;espace.
+          </p>
+        </div>
+        <button id="toggle-user-form" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-lg">Inviter un membre</span>
+        </button>
+      </header>
+
+      <main class="flex-1 px-gutter-lg lg:px-section py-gutter-xl flex flex-col gap-gutter-lg max-w-5xl w-full">
+
+        <!-- Formulaire CRUD Utilisateur -->
+        <form id="user-crud-form" class="hidden p-gutter-lg rounded-md bg-light-surface-container-lowest/75 backdrop-blur-lg border border-light-surface-container-lowest/80 grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-end">
+          <label class="sm:col-span-4 flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Nom complet</span>
+            <input id="user-name" type="text" required placeholder="Ex. Nadia Benali" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+          </label>
+          <label class="sm:col-span-4 flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Adresse e-mail</span>
+            <input id="user-email" type="email" required placeholder="nadia@atelier-nord.fr" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+          </label>
+          <label class="sm:col-span-2 flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Rôle</span>
+            <select id="user-role" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+              <option value="Contributeur">Contributeur</option>
+              <option value="Chef de projet">Chef de projet</option>
+              <option value="Admin">Admin</option>
+              <option value="Client">Client</option>
+            </select>
+          </label>
+          <div class="sm:col-span-2">
+            <button type="submit" class="w-full px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Ajouter</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Tableau minimaliste des utilisateurs -->
+        <section aria-label="Liste des membres" class="rounded-md bg-light-surface-container-lowest/75 backdrop-blur-lg border border-light-surface-container-lowest/80 overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant/50 bg-light-surface-container-low">
+                <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Membre</th>
+                <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Rôle</th>
+                <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Statut</th>
+                <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody" class="divide-y divide-light-outline-variant/40">
+              <tr>
+                <td class="px-gutter-md py-3.5">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm inline-flex items-center justify-center shrink-0">CL</span>
+                    <div>
+                      <div data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Camille Laurent</div>
+                      <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">camille@atelier-nord.fr</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface">Admin</td>
+                <td class="px-gutter-md py-3.5">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Actif</span>
+                </td>
+                <td class="px-gutter-md py-3.5 text-right">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Propriétaire</span>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="px-gutter-md py-3.5">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-8 h-8 rounded-full bg-light-surface-container text-light-secondary font-label text-label-sm inline-flex items-center justify-center shrink-0">LM</span>
+                    <div>
+                      <div data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Lucas Moreau</div>
+                      <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">lucas@atelier-nord.fr</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface">Chef de projet</td>
+                <td class="px-gutter-md py-3.5">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Actif</span>
+                </td>
+                <td class="px-gutter-md py-3.5 text-right">
+                  <button type="button" data-del-user aria-label="Retirer Lucas Moreau" class="p-1.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_remove</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="px-gutter-md py-3.5">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm inline-flex items-center justify-center shrink-0">AR</span>
+                    <div>
+                      <div data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Alice Renaud</div>
+                      <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">a.renaud@nord-conseil.fr</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface">Client</td>
+                <td class="px-gutter-md py-3.5">
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Invité</span>
+                </td>
+                <td class="px-gutter-md py-3.5 text-right">
+                  <button type="button" data-del-user aria-label="Retirer Alice Renaud" class="p-1.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_remove</span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('toggle-user-form');
+      var form = document.getElementById('user-crud-form');
+      var tbody = document.getElementById('users-tbody');
+
+      toggle.addEventListener('click', function () {
+        form.classList.toggle('hidden');
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('user-name').value.trim();
+        var email = document.getElementById('user-email').value.trim();
+        var role = document.getElementById('user-role').value;
+        if (!name || !email) return;
+
+        var initials = name.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td class="px-gutter-md py-3.5"><div class="flex items-center gap-gutter-sm">' +
+            '<span class="w-8 h-8 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm inline-flex items-center justify-center shrink-0"></span>' +
+            '<div><div class="font-title text-title-sm text-light-on-surface"></div><div class="font-body text-body-sm text-light-on-surface-variant"></div></div>' +
+          '</div></td>' +
+          '<td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface"></td>' +
+          '<td class="px-gutter-md py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Actif</span></td>' +
+          '<td class="px-gutter-md py-3.5 text-right"><button type="button" data-del-user aria-label="Retirer le membre" class="p-1.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_remove</span></button></td>';
+        tr.querySelector('span').textContent = initials;
+        tr.querySelector('.font-title').textContent = name;
+        tr.querySelector('.text-body-sm').textContent = email;
+        tr.children[1].textContent = role;
+        tbody.appendChild(tr);
+        form.reset();
+        form.classList.add('hidden');
+      });
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-del-user]');
+        if (btn) btn.closest('tr').remove();
+      });
+    })();
+  </script>
+
+
+</body></html>

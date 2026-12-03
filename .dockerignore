@@ -1,0 +1,13 @@
+# Not needed (or not wanted) inside the API image.
+node_modules
+web
+designtofollownext
+scripts
+tests
+certs
+.env
+.env.*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.git

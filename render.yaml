@@ -1,0 +1,30 @@
+# Render "Blueprint": describes what to create on Render for this project.
+# On render.com: New > Blueprint > choose this GitHub repository.
+services:
+  # The Bun API, built from the Dockerfile at the root.
+  - type: web
+    name: leaderhub-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: TRUST_PROXY
+        value: "1"
+      # The address of the web app on Vercel, without "/" at the end.
+      # Render asks for the value when the Blueprint is created.
+      - key: WEB_ORIGIN
+        sync: false
+      # Password of the demo accounts. Choose one; do not reuse the local one.
+      - key: SEED_PASSWORD
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: leaderhub-redis
+          property: connectionString
+
+  # Redis (Render calls it "Key Value"): sessions, cache, rate limit, queue.
+  - type: keyvalue
+    name: leaderhub-redis
+    plan: free
+    ipAllowList: [] # reachable only from the services above

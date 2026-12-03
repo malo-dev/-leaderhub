@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeaderHub API · Dashboard</title>
+
+<script>
+// ============================================================================
+//  LISTE DES ROUTES — c'est ici que tu ajoutes tes routes au fur et à mesure.
+//
+//  Quand tu crées une route dans server.ts, ajoute une ligne ci-dessous,
+//  enregistre, puis recharge la page (F5).
+//
+//    method      : "GET", "POST", "PUT", "PATCH" ou "DELETE"
+//    path        : le chemin de la route
+//    description : un petit texte pour t'en souvenir
+//    body        : (facultatif) l'exemple de données pré-rempli
+// ============================================================================
+const ROUTES = [
+  { method: "GET",  path: "/",             description: "État de l'API" },
+  { method: "GET",  path: "/metrics",      description: "Compteurs du serveur : requêtes et WebSockets en cours" },
+
+  // --- Connexion (à faire en premier : les routes /api demandent une session)
+  { method: "POST", path: "/api/auth/login",  description: "Se connecter (pose le cookie session_id)",
+    body: { email: "camille@atelier-nord.fr", password: "Cadence!2026" } },
+  { method: "GET",  path: "/api/auth/me",     description: "L'utilisateur connecté (401 sinon)" },
+  { method: "POST", path: "/api/auth/logout", description: "Se déconnecter" },
+
+  // --- Tableau de bord et projets
+  { method: "GET",  path: "/api/dashboard/stats", description: "Les 3 chiffres du tableau de bord (cache Redis, voir le header X-Cache)" },
+  { method: "GET",  path: "/api/projects?page=1&limit=20&search=", description: "Liste paginée des projets" },
+  { method: "GET",  path: "/api/projects/1", description: "Un projet et le nombre de cartes par colonne" },
+  { method: "POST", path: "/api/projects",   description: "Créer un projet (code : 2 à 4 lettres, unique)",
+    body: { name: "Site vitrine", code: "SIT", description: "Refonte du site", status: "Planifié", dueDate: "2027-01-15" } },
+  { method: "PATCH",  path: "/api/projects/1", description: "Modifier un projet (seulement les champs envoyés)",
+    body: { status: "En revue" } },
+  { method: "DELETE", path: "/api/projects/999", description: "Supprimer un projet et ses cartes" },
+
+  // --- Kanban
+  { method: "GET",  path: "/api/projects/1/tasks?column=todo&limit=20", description: "Cartes d'une colonne (todo, doing, done). Renvoie nextCursor à passer dans &after=" },
+  { method: "POST", path: "/api/projects/1/tasks", description: "Créer une carte",
+    body: { title: "Nouvelle tâche", description: "", column: "todo", tag: "Produit", dueDate: "" } },
+  { method: "PATCH",  path: "/api/tasks/1", description: "Déplacer ou modifier une carte",
+    body: { column: "doing", title: "Nouveau titre", tag: "Design", dueDate: "2027-01-20", assigneeId: null, inReview: false } },
+  { method: "DELETE", path: "/api/tasks/999", description: "Supprimer une carte" },
+  { method: "GET",  path: "/api/tasks/mine?page=1&limit=20", description: "Mes tâches (ajouter &done=1 pour voir aussi les terminées)" },
+
+  // --- Membres et compte
+  { method: "GET",  path: "/api/members?page=1&limit=20&search=", description: "Liste paginée des membres" },
+  { method: "POST", path: "/api/members", description: "Inviter un membre (Admin seulement)",
+    body: { name: "Ada Lovelace", email: "ada@exemple.fr", role: "Contributeur", password: "Provisoire!1" } },
+  { method: "PATCH",  path: "/api/members/3", description: "Changer le rôle d'un membre (Admin seulement)",
+    body: { role: "Chef de projet" } },
+  { method: "DELETE", path: "/api/members/999", description: "Retirer un membre (Admin seulement)" },
+  { method: "PATCH",  path: "/api/account/profile", description: "Modifier mon nom et mon e-mail",
+    body: { name: "Camille Laurent", email: "camille@atelier-nord.fr" } },
+  { method: "PATCH",  path: "/api/account/password", description: "Changer mon mot de passe",
+    body: { currentPassword: "", newPassword: "" } },
+  { method: "PATCH",  path: "/api/account/preferences", description: "Modifier mes préférences",
+    body: { weeklyDigest: true, openLastKanban: false } },
+
+  // --- Exercices des phases précédentes
+  { method: "GET",  path: "/cookies",      description: "Pose le cookie de session leader_session" },
+  { method: "GET",  path: "/cookies/read", description: "Renvoie les cookies reçus (401 s'il n'y en a aucun)" },
+  { method: "POST", path: "/jobs",         description: "Redis · file d'attente : ajouter une tâche (\"report\" = calcul lourd dans un autre thread)",
+    body: { type: "report", payload: { max: 5000000 } } },
+  { method: "GET",  path: "/jobs",         description: "Redis · file d'attente : tâches en attente et terminées" },
+];
+</script>
+
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f7f9; --panel: #ffffff; --line: #dfe3e8; --text: #1a1f27; --muted: #667080;
+    --field: #ffffff; --hover: #eef1f5; --active: #e4ebf7; --accent: #2f6fed; --accent-text: #ffffff;
+    --get: #17794a; --post: #a85d00; --put: #2459c4; --patch: #7a3fc0; --delete: #c0342b;
+    --ok: #17794a; --warn: #a85d00; --err: #c0342b;
+    --mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151a; --panel: #1a1e25; --line: #2b313b; --text: #e6e9ee; --muted: #8e98a8;
+      --field: #12151a; --hover: #222731; --active: #26324a; --accent: #5b8ff5; --accent-text: #0c1220;
+      --get: #4cc38a; --post: #e5a44a; --put: #7aa5f7; --patch: #b891ee; --delete: #f0766c;
+      --ok: #4cc38a; --warn: #e5a44a; --err: #f0766c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, "Segoe UI", sans-serif; display: grid; grid-template-columns: 300px 1fr; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  aside { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; height: 100vh; }
+  .brand { padding: 14px 16px 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .brand h1 { font-size: 15px; margin: 0; }
+  .brand span { color: var(--muted); font-size: 12px; }
+  .search { margin: 0 12px 8px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); width: calc(100% - 24px); }
+  .scroll { overflow-y: auto; flex: 1; min-height: 0; padding-bottom: 12px; }
+  .section { padding: 10px 16px 4px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  .section button { border: 0; background: none; color: var(--muted); font-size: 11px; padding: 2px 4px; border-radius: 4px; }
+  .section button:hover { color: var(--text); background: var(--hover); }
+  .item { display: grid; grid-template-columns: 52px 1fr; gap: 8px; align-items: baseline; width: 100%; text-align: left; border: 0; background: none; padding: 6px 16px; }
+  .item:hover { background: var(--hover); }
+  .item.active { background: var(--active); }
+  .item .path { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+  .item .desc { grid-column: 2; color: var(--muted); font-size: 12px; }
+  .method { font-family: var(--mono); font-size: 11px; font-weight: 700; }
+  .GET { color: var(--get); } .POST { color: var(--post); } .PUT { color: var(--put); } .PATCH { color: var(--patch); } .DELETE { color: var(--delete); }
+  .empty { padding: 6px 16px; color: var(--muted); font-size: 13px; }
+
+  main { display: flex; flex-direction: column; min-width: 0; height: 100vh; padding: 16px 20px; gap: 12px; }
+  .bar { display: flex; gap: 8px; }
+  .bar select, .bar input { border: 1px solid var(--line); border-radius: 6px; background: var(--field); padding: 8px 10px; font-family: var(--mono); font-size: 13px; }
+  .bar select { font-weight: 700; }
+  .bar input { flex: 1; min-width: 0; }
+  .send { border: 0; border-radius: 6px; background: var(--accent); color: var(--accent-text); font-weight: 600; padding: 8px 18px; }
+  .send:disabled { opacity: .6; cursor: default; }
+  .ghost { border: 1px solid var(--line); border-radius: 6px; background: none; padding: 8px 12px; color: var(--muted); }
+  .ghost:hover { color: var(--text); background: var(--hover); }
+  .hint { color: var(--muted); font-size: 13px; margin: -4px 0 0; min-height: 19px; }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; min-height: 0; }
+  .card.req { flex: 0 0 34%; }
+  .card.res { flex: 1; }
+  .tabs { display: flex; align-items: center; gap: 2px; padding: 6px 8px 0; border-bottom: 1px solid var(--line); }
+  .tabs .label { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 10px 6px 6px; }
+  .tab { border: 0; background: none; padding: 6px 10px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+  .meta { margin-left: auto; display: flex; gap: 12px; align-items: center; padding: 0 6px 6px; font-size: 13px; color: var(--muted); font-family: var(--mono); }
+  .status { font-weight: 700; }
+  .s2 { color: var(--ok); } .s3, .s4 { color: var(--warn); } .s5, .s0 { color: var(--err); }
+  textarea, pre { flex: 1; min-height: 0; margin: 0; padding: 12px 14px; border: 0; background: transparent; font-family: var(--mono); font-size: 13px; line-height: 1.5; resize: none; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+  textarea:focus-visible { outline-offset: -2px; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 760px) {
+    body { grid-template-columns: 1fr; }
+    aside { height: auto; max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--line); }
+    main { height: auto; min-height: 60vh; }
+    .card.req { flex: none; height: 220px; } .card.res { min-height: 260px; }
+  }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><h1>LeaderHub API</h1><span id="count"></span></div>
+  <input class="search" id="search" type="search" placeholder="Filtrer les routes…" aria-label="Filtrer les routes">
+  <div class="scroll">
+    <div class="section">Routes</div>
+    <div id="routes"></div>
+    <div class="section">Historique <button id="clearHistory">Vider</button></div>
+    <div id="history"></div>
+  </div>
+</aside>
+
+<main>
+  <form class="bar" id="form">
+    <select id="method" aria-label="Méthode">
+      <option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option>
+    </select>
+    <input id="url" aria-label="URL" spellcheck="false" autocomplete="off">
+    <button class="send" id="send" type="submit" title="Ctrl+Entrée">Envoyer</button>
+    <button class="ghost" id="reset" type="button" title="Remettre l'exemple d'origine de cette route">Réinitialiser</button>
+  </form>
+  <p class="hint" id="hint"></p>
+
+  <section class="card req">
+    <div class="tabs" role="tablist">
+      <span class="label">Requête</span>
+      <button class="tab" role="tab" data-group="req" data-pane="body" aria-selected="true">Body</button>
+      <button class="tab" role="tab" data-group="req" data-pane="headers" aria-selected="false">Headers</button>
+    </div>
+    <textarea id="body" data-group="req" data-pane="body" spellcheck="false" placeholder="Body JSON (ignoré pour GET)"></textarea>
+    <textarea id="headers" data-group="req" data-pane="headers" spellcheck="false" placeholder="Un header par ligne — Nom: valeur" hidden></textarea>
+  </section>
+
+  <section class="card res">
+    <div class="tabs" role="tablist">
+      <span class="label">Réponse</span>
+      <button class="tab" role="tab" data-group="res" data-pane="body" aria-selected="true">Body</button>
+      <button class="tab" role="tab" data-group="res" data-pane="headers" aria-selected="false">Headers</button>
+      <div class="meta"><span class="status" id="status"></span><span id="time"></span><span id="size"></span></div>
+    </div>
+    <pre id="resBody" data-group="res" data-pane="body">Choisis une route à gauche puis clique sur Envoyer.</pre>
+    <pre id="resHeaders" data-group="res" data-pane="headers" hidden></pre>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
+  set(key, value) { localStorage.setItem(key, JSON.stringify(value)); },
+};
+
+const routes = ROUTES;
+let current = null;                       // key of the selected route, e.g. "POST /users"
+let drafts = store.get("lh.drafts", {});  // edits per route, kept between visits
+let history = store.get("lh.history", []);
+
+const keyOf = (r) => `${r.method} ${r.path}`;
+
+function sampleOf(route) {
+  const hasBody = route.body !== undefined;
+  const headers = { ...(hasBody ? { "Content-Type": "application/json" } : {}), ...(route.headers || {}) };
+  return {
+    method: route.method,
+    url: route.path,
+    body: hasBody ? JSON.stringify(route.body, null, 2) : "",
+    headers: Object.entries(headers).map(([k, v]) => `${k}: ${v}`).join("\n"),
+  };
+}
+
+function fill(reqState) {
+  $("method").value = reqState.method;
+  $("url").value = reqState.url;
+  $("body").value = reqState.body;
+  $("headers").value = reqState.headers;
+}
+
+function readForm() {
+  return { method: $("method").value, url: $("url").value.trim(), body: $("body").value, headers: $("headers").value };
+}
+
+function selectRoute(route) {
+  current = keyOf(route);
+  fill(drafts[current] || sampleOf(route));
+  $("hint").textContent = route.description || "";
+  renderRoutes();
+}
+
+function renderRoutes() {
+  const filter = $("search").value.trim().toLowerCase();
+  const box = $("routes");
+  box.replaceChildren();
+  const shown = routes.filter((r) => !filter || `${r.method} ${r.path} ${r.description}`.toLowerCase().includes(filter));
+  $("count").textContent = `${routes.length} route${routes.length > 1 ? "s" : ""}`;
+
+  if (shown.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = routes.length ? "Aucune route ne correspond." : "Aucune route déclarée.";
+    box.append(empty);
+    return;
+  }
+
+  for (const route of shown) {
+    const btn = document.createElement("button");
+    btn.className = "item" + (keyOf(route) === current ? " active" : "");
+    const method = document.createElement("span");
+    method.className = `method ${route.method}`;
+    method.textContent = route.method;
+    const path = document.createElement("span");
+    path.className = "path";
+    path.textContent = route.path;
+    btn.append(method, path);
+    if (route.description) {
+      const desc = document.createElement("span");
+      desc.className = "desc";
+      desc.textContent = route.description;
+      btn.append(desc);
+    }
+    btn.onclick = () => selectRoute(route);
+    box.append(btn);
+  }
+}
+
+function renderHistory() {
+  const box = $("history");
+  box.replaceChildren();
+  if (history.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Aucune requête envoyée.";
+    box.append(empty);
+    return;
+  }
+  for (const entry of history) {
+    const btn = document.createElement("button");
+    btn.className = "item";
+    const method = document.createElement("span");
+    method.className = `method ${entry.req.method}`;
+    method.textContent = entry.req.method;
+    const path = document.createElement("span");
+    path.className = "path";
+    path.textContent = entry.req.url;
+    const desc = document.createElement("span");
+    desc.className = "desc";
+    desc.textContent = `${entry.status || "échec"} · ${entry.ms} ms · ${entry.at}`;
+    btn.append(method, path, desc);
+    btn.onclick = () => { current = null; fill(entry.req); $("hint").textContent = "Requête reprise de l'historique."; renderRoutes(); };
+    box.append(btn);
+  }
+}
+
+function parseHeaders(text) {
+  const headers = {};
+  for (const line of text.split("\n")) {
+    const i = line.indexOf(":");
+    if (i > 0) headers[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+  }
+  return headers;
+}
+
+function formatSize(bytes) {
+  return bytes < 1024 ? `${bytes} o` : `${(bytes / 1024).toFixed(1)} Ko`;
+}
+
+async function send() {
+  const reqState = readForm();
+  if (!reqState.url) return;
+  if (current) { drafts[current] = reqState; store.set("lh.drafts", drafts); }
+
+  const init = { method: reqState.method, headers: parseHeaders(reqState.headers) };
+  if (reqState.method !== "GET" && reqState.body.trim()) init.body = reqState.body;
+
+  $("send").disabled = true;
+  $("send").textContent = "Envoi…";
+  const started = performance.now();
+
+  try {
+    const res = await fetch(reqState.url, init);
+    const text = await res.text();
+    const ms = Math.round(performance.now() - started);
+
+    let shownBody = text;
+    try { shownBody = JSON.stringify(JSON.parse(text), null, 2); } catch {}
+
+    $("status").textContent = `${res.status} ${res.statusText}`.trim();
+    $("status").className = `status s${String(res.status)[0]}`;
+    $("time").textContent = `${ms} ms`;
+    $("size").textContent = formatSize(new Blob([text]).size);
+    $("resBody").textContent = shownBody || "(réponse vide)";
+    $("resHeaders").textContent = [...res.headers].map(([k, v]) => `${k}: ${v}`).join("\n")
+      + "\n\n(Le navigateur masque Set-Cookie ; le cookie est quand même enregistré et renvoyé aux requêtes suivantes.)";
+    pushHistory(reqState, res.status, ms);
+  } catch (error) {
+    const ms = Math.round(performance.now() - started);
+    $("status").textContent = "Échec";
+    $("status").className = "status s0";
+    $("time").textContent = `${ms} ms`;
+    $("size").textContent = "";
+    $("resBody").textContent = `La requête n'a pas abouti : ${error.message}\n\nVérifie que le serveur tourne et que l'URL est correcte.`;
+    $("resHeaders").textContent = "";
+    pushHistory(reqState, 0, ms);
+  } finally {
+    $("send").disabled = false;
+    $("send").textContent = "Envoyer";
+  }
+}
+
+function pushHistory(req, status, ms) {
+  history.unshift({ req, status, ms, at: new Date().toLocaleTimeString("fr-FR") });
+  history = history.slice(0, 30);
+  store.set("lh.history", history);
+  renderHistory();
+}
+
+for (const tab of document.querySelectorAll(".tab")) {
+  tab.onclick = () => {
+    const { group, pane } = tab.dataset;
+    for (const el of document.querySelectorAll(`[data-group="${group}"]`)) {
+      if (el.classList.contains("tab")) el.setAttribute("aria-selected", String(el === tab));
+      else el.hidden = el.dataset.pane !== pane;
+    }
+  };
+}
+
+$("form").onsubmit = (event) => { event.preventDefault(); send(); };
+document.addEventListener("keydown", (event) => { if ((event.ctrlKey || event.metaKey) && event.key === "Enter") send(); });
+$("search").oninput = renderRoutes;
+$("clearHistory").onclick = () => { history = []; store.set("lh.history", history); renderHistory(); };
+$("reset").onclick = () => {
+  const route = routes.find((r) => keyOf(r) === current);
+  if (!route) return;
+  delete drafts[current];
+  store.set("lh.drafts", drafts);
+  fill(sampleOf(route));
+};
+
+renderHistory();
+renderRoutes();
+if (routes.length) selectRoute(routes[0]);
+</script>
+</body>
+</html>

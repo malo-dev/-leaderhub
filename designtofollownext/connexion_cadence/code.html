@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion — Cadence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mesh-blue': '#DBEAFE',
+        'mesh-lavender': '#EDE9FE',
+        'mesh-peach': '#FFEDD5',
+        'mesh-teal': '#CCFBF1',
+        'mesh-rose': '#FCE7F3',
+        'accent-indigo': '#4338CA',
+        'accent-teal': '#0F766E',
+        'accent-coral': '#C2410C',
+        'accent-plum': '#7E22CE',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#A8B8FF',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#5BB8FE',
+        'light-on-secondary-container': '#00476E',
+        'light-tertiary': '#611E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#872D00',
+        'light-on-tertiary-container': '#FFA583',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1A1B22',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DAD9E3',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2FC',
+        'light-surface-container': '#EEEDF7',
+        'light-surface-container-high': '#E8E7F1',
+        'light-surface-container-highest': '#E3E1EB',
+        'light-on-surface': '#1A1B22',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#2F3037',
+        'light-inverse-on-surface': '#F1F0FA',
+        'light-inverse-primary': '#B8C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#A8B8FF',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#3198DC',
+        'dark-on-secondary-container': '#001221',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5A1B00',
+        'dark-tertiary-container': '#872D00',
+        'dark-on-tertiary-container': '#FFA583',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12131A',
+        'dark-on-background': '#E3E1EB',
+        'dark-surface': '#12131A',
+        'dark-surface-dim': '#12131A',
+        'dark-surface-bright': '#383940',
+        'dark-surface-container-lowest': '#0D0E14',
+        'dark-surface-container-low': '#1A1B22',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#33343C',
+        'dark-on-surface': '#E3E1EB',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E3E1EB',
+        'dark-inverse-on-surface': '#2F3037',
+        'dark-inverse-primary': '#3755C3',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-gradient-to-br from-mesh-blue via-mesh-lavender to-mesh-peach text-light-on-surface font-body antialiased relative overflow-x-hidden">
+  <!-- Halos multicolores ambiants -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-mesh-teal/80 blur-3xl"></div>
+    <div class="absolute top-1/3 right-1/4 w-[28rem] h-[28rem] rounded-full bg-mesh-rose/70 blur-3xl"></div>
+    <div class="absolute -bottom-24 right-0 w-96 h-96 rounded-full bg-mesh-peach/90 blur-3xl"></div>
+  </div>
+  <div class="relative z-10 min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Colonne gauche : Formulaire de connexion (45% -> 5 colonnes sur 12) -->
+    <main class="lg:col-span-5 bg-light-surface-container-lowest/75 backdrop-blur-xl flex flex-col justify-between px-gutter-lg py-gutter-xl sm:px-section sm:py-section border-r border-light-surface-container-lowest/80 shadow-[0_8px_32px_rgba(30,64,175,0.06)]">
+      <!-- En-tête marque -->
+      <header class="flex items-center justify-between">
+        <a href="#" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="5" height="12" rx="1.5" fill="currentColor"></rect>
+              <rect x="9" y="2" width="5" height="7" rx="1.5" fill="currentColor" opacity="0.65"></rect>
+            </svg>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tracking-tight">Cadence</span>
+        </a>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">v2.4</span>
+      </header>
+
+      <!-- Bloc central du formulaire -->
+      <section class="w-full max-w-sm mx-auto my-gutter-xl flex flex-col gap-gutter-lg" aria-labelledby="login-heading">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="login-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+            Connexion à votre espace
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Retrouvez vos projets, vos colonnes Kanban et vos échéances en toute clarté.
+          </p>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Adresse e-mail</span>
+            <input id="email-input" type="email" inputmode="email" autocomplete="email" placeholder="camille@atelier-nord.fr" required class="w-full px-3 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant/70 font-body text-body-md transition-colors duration-state-change ease-state-change focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/15">
+          </label>
+
+          <!-- COMPONENT: input-field-password -->
+          <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="password-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Mot de passe</label>
+              <a href="#" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                Mot de passe oublié ?
+              </a>
+            </div>
+            <div class="relative flex items-center">
+              <input id="password-input" type="password" autocomplete="current-password" placeholder="••••••••••••" required class="w-full pl-3 pr-10 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant/70 font-body text-body-md transition-colors duration-state-change ease-state-change focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/15">
+              <button id="toggle-password" type="button" aria-label="Afficher le mot de passe" class="absolute right-2 p-1 rounded text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Message de retour discret -->
+          <p id="login-feedback" role="status" class="hidden font-body text-body-sm text-light-secondary"></p>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary mt-gutter-xs">
+            <span data-design-text-token="label-lg">Se connecter</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-md my-gutter-xs" aria-hidden="true">
+            <span class="h-px flex-1 bg-light-outline-variant/60"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">ou</span>
+            <span class="h-px flex-1 bg-light-outline-variant/60"></span>
+          </div>
+
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+            </svg>
+            <span data-design-text-token="label-lg">Continuer avec Google</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Pied de page minimal -->
+      <footer class="flex items-center justify-between gap-gutter-md text-light-on-surface-variant">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm">
+          Nouveau sur Cadence ?
+          <a href="#" class="font-label text-light-primary hover:underline ml-1">Créer un espace</a>
+        </p>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Sécurisé · TLS 1.3</span>
+      </footer>
+    </main>
+
+    <!-- Colonne droite : Aperçu tonal calme du tableau Kanban (55% -> 7 colonnes sur 12) -->
+    <aside class="hidden lg:flex lg:col-span-7 bg-light-surface-container-lowest/25 backdrop-blur-md flex-col justify-center p-section" aria-label="Aperçu de l&#39;espace de travail Cadence">
+      <div class="w-full max-w-2xl mx-auto flex flex-col gap-gutter-lg">
+        <!-- En-tête de l'aperçu -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Aperçu de l&#39;espace</span>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Refonte Identité Studio · Sprint Q4</h2>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">12 tâches</span>
+            <!-- COMPONENT: badge-success -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Dans les temps</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Grille Kanban minimaliste (2 colonnes calmes) -->
+        <div class="grid grid-cols-2 gap-gutter-lg items-start">
+          <!-- Colonne 1 : À faire -->
+          <div class="bg-light-surface-container-lowest/45 backdrop-blur-lg rounded-md p-gutter-md flex flex-col gap-gutter-sm border border-light-surface-container-lowest/75">
+            <div class="flex items-center justify-between gap-gutter-sm px-1 pb-1">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">À faire</span>
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-mono text-mono-sm tabular-nums">
+                <span data-design-text-token="mono-sm">2</span>
+              </span>
+            </div>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-light-surface-container-lowest/75 backdrop-blur-lg border border-light-surface-container-lowest/80 shadow-[0_8px_24px_-4px_rgba(26,27,34,0.06)] flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">CAD-14</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">Design</span>
+              </header>
+              <div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Finaliser la grille typographique</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">Vérifier les contrastes sur fond clair avant revue client.</p>
+              </div>
+              <footer class="flex items-center justify-between pt-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">12 déc.</span>
+                <span class="w-6 h-6 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm inline-flex items-center justify-center" aria-label="Assigné à Camille Laurent">CL</span>
+              </footer>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-light-surface-container-lowest/75 backdrop-blur-lg border border-light-surface-container-lowest/80 shadow-[0_8px_24px_-4px_rgba(26,27,34,0.06)] flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">CAD-16</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">Produit</span>
+              </header>
+              <div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Rédiger les notes de version</h3>
+              </div>
+              <footer class="flex items-center justify-between pt-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">15 déc.</span>
+                <span class="w-6 h-6 rounded-full bg-light-surface-container text-light-secondary font-label text-label-sm inline-flex items-center justify-center" aria-label="Assigné à Lucas Moreau">LM</span>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Colonne 2 : En cours -->
+          <div class="bg-light-surface-container/70 rounded-md p-gutter-md flex flex-col gap-gutter-sm border border-light-outline-variant/40">
+            <div class="flex items-center justify-between gap-gutter-sm px-1 pb-1">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">En cours</span>
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-mono text-mono-sm tabular-nums">
+                <span data-design-text-token="mono-sm">1</span>
+              </span>
+            </div>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-light-surface-container-lowest/75 backdrop-blur-lg border border-light-surface-container-lowest/80 shadow-[0_8px_24px_-4px_rgba(26,27,34,0.06)] flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">CAD-18</span>
+                <!-- COMPONENT: badge-warning -->
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                  <span data-design-text-token="label-sm">En revue</span>
+                </span>
+              </header>
+              <div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Flux de déconnexion sécurisé</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">Invalider le jeton de session et rediriger vers l&#39;accueil.</p>
+              </div>
+              <footer class="flex items-center justify-between pt-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">Aujourd&#39;hui</span>
+                <span class="w-6 h-6 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm inline-flex items-center justify-center" aria-label="Assigné à Camille Laurent">CL</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('toggle-password');
+      var passwordInput = document.getElementById('password-input');
+      var toggleIcon = document.getElementById('toggle-password-icon');
+      var loginForm = document.getElementById('login-form');
+      var feedback = document.getElementById('login-feedback');
+
+      if (toggleBtn && passwordInput && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+        });
+      }
+
+      if (loginForm && feedback) {
+        loginForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var emailVal = document.getElementById('email-input').value.trim();
+          if (!emailVal || !passwordInput.value) {
+            feedback.textContent = 'Veuillez renseigner votre adresse e-mail et votre mot de passe.';
+            feedback.classList.remove('hidden', 'text-light-secondary');
+            feedback.classList.add('text-light-error');
+            return;
+          }
+          feedback.textContent = 'Connexion validée. Ouverture de votre espace Cadence…';
+          feedback.classList.remove('hidden', 'text-light-error');
+          feedback.classList.add('text-light-secondary');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

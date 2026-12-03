@@ -1,0 +1,30 @@
+{
+  "name": "cadence-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "bun --bun next dev --port 3001 --experimental-https --experimental-https-key ../certs/server-key.pem --experimental-https-cert ../certs/server-cert.pem",
+    "build": "next build",
+    "start": "next start --port 3001",
+    "typecheck": "bun --bun tsc --noEmit"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "latest",
+    "@tanstack/react-virtual": "latest",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-redux": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "latest",
+    "@tailwindcss/forms": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "autoprefixer": "latest",
+    "postcss": "latest",
+    "tailwindcss": "^3.4.0",
+    "typescript": "latest"
+  }
+}
